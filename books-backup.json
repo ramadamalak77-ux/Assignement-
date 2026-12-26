@@ -1,0 +1,47 @@
+[{
+  "_id": {
+    "$oid": "6b3038debc99dd9bc96d40f9"
+  },
+  "title": "Book1",
+  "author": "Ali",
+  "year": 1937,
+  "genres": [
+    "Fantasy",
+    "Adventure"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b303fd6bc99dd9bc96d40fa"
+  },
+  "title": "Future",
+  "author": "George Orwell",
+  "year": 2022,
+  "genres": [
+    "Science Fiction"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b303fd6bc99dd9bc96d40fb"
+  },
+  "title": "To Kill a Mockingbird",
+  "author": "Harper Lee",
+  "year": 1960,
+  "genres": [
+    "Classic",
+    "Fiction"
+  ]
+},
+{
+  "_id": {
+    "$oid": "6b303fd6bc99dd9bc96d40fc"
+  },
+  "title": "Brave New World",
+  "author": "Aldous Huxley",
+  "year": 2006,
+  "genres": [
+    "Dystopian",
+    "Science Fiction"
+  ]
+}]
