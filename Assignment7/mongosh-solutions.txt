@@ -1,0 +1,97 @@
+
+use("libraryDB");
+
+db.createCollection("books", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["title"],
+      properties: {
+        title: {
+          bsonType: "string",
+          minLength: 1,
+          pattern: "\\S"
+        }
+      }
+    }
+  }
+});
+
+
+
+db.authors.insertOne({
+  name: "Author1",
+  nationality: "British"
+});
+
+
+db.createCollection("logs", {
+  capped: true,
+  size: 1048576
+});
+
+db.books.find({})
+  .sort({ year: -1 })
+  .skip(2)
+  .limit(3)
+  .toArray();
+
+
+db.books.find({
+  year: { $type: "int" }
+}).toArray();
+
+db.books.find({
+  genres: { $nin: ["Horror", "Science Fiction"] }
+}).toArray();
+
+db.books.deleteMany({
+  year: { $lt: 2000 }
+});
+
+db.books.aggregate([
+  { $match: { year: { $gt: 2000 } } },
+  { $sort: { year: -1 } }
+]).toArray();
+
+
+db.books.aggregate([
+  { $match: { year: { $gt: 2000 } } },
+  {
+    $project: {
+      _id: 0,
+      title: 1,
+      author: 1,
+      year: 1
+    }
+  }
+]).toArray();
+
+db.books.aggregate([
+  { $unwind: "$genres" },
+  {
+    $project: {
+      _id: 0,
+      title: 1,
+      genres: 1
+    }
+  }
+]).toArray();
+
+db.logs.aggregate([
+  {
+    $lookup: {
+      from: "books",
+      localField: "book_id",
+      foreignField: "_id",
+      as: "book_details"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      action: 1,
+      book_details: 1
+    }
+  }
+]).toArray();
